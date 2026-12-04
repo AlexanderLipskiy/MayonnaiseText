@@ -1,0 +1,23 @@
+# Visual Studio
+.vs/
+*.user
+*.slnx
+*.vcxproj
+*.filters
+
+# Результаты сборки
+x64/
+x86/
+Debug/
+Release/
+*.obj
+*.exe
+*.ilk
+*.pdb
+
+# Логи и временный файлы
+*.tmp
+*.log
+
+# Майонез
+*.mayo
