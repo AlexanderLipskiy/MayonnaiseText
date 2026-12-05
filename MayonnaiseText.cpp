@@ -3,6 +3,8 @@
 #include <string>
 #include <fstream>
 #include <filesystem>
+#include <vector>
+#include <limits>
 
 void printLine();
 void printOption(std::string option, std::string description);
@@ -19,7 +21,27 @@ int main()
 	while (true)
 	{
 		std::cout << "Enter the operation: ";
-		std::cin >> command;
+		if (std::cin >> command)
+		{
+			if (std::cin.peek() == '\n')
+			{
+				std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+			}
+			else
+			{
+				std::cin.clear();
+				std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+				std::cout << "Error: unkmown operation\n";
+				continue;
+			}
+		}
+		else
+		{
+			std::cin.clear();
+			std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+			std::cout << "Error: unkmown operation\n";
+			continue;
+		}
 		switch (command)
 		{
 			case 1:
@@ -57,7 +79,7 @@ void printMenu()
 	printOption("Option", "Description");
 	printLine();
 	printOption("[1]", "New file");
-	printOption("[2]", "Add line");
+	printOption("[2]", "Add text");
 	printOption("[3]", "Delete file");
 	printOption("[0]", "Exit");
 }
@@ -96,7 +118,7 @@ void addToFile()
 		return;
 	}
 	std::cout << "Enter your text:\n";
-	std::cin.ignore();
+	std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 	std::getline(std::cin, text);
 	file << text << '\n';
 	file.close();
