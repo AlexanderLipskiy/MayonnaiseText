@@ -15,24 +15,26 @@ A lightweight, free, and open-source C++ text editor for quick notes with native
 Option        Description
 -------------------------
 [1]              New file
-[2]              Add line
+[2]              Add text
 [3]           Delete file
 [0]                  Exit
 Enter the operation: 1
-Enter the name (file.mayo): myfile.mayo
+Enter the name (file.mayo): file.mayo
 Created successfully
 
 Enter the operation: 2
-Enter the name (file.mayo): myfile.mayo
-Enter your text:
+Enter the name (file.mayo): file.mayo
+Enter your text (enter ":end." to end input):
 Hello, World!
+This is multi-line input
+:end.
 
 Enter the operation: 0
-Thanks for using MayonnaiseText!
 ```
-`myfile.mayo`:
+`file.mayo`:
 ```
 Hello, World!
+This is multi-line input
 ```
 
 ## Build and run
@@ -48,10 +50,14 @@ cl /nologo /EHsc /std:c++20 /W4 /utf-8 MayonnaiseText.cpp
 
 ## Roadmap
 
-- Bug fixes and input validation
 - Automatic `.mayo` file extension handling
-- Multi-line text input mode
 - File content preview in the console
+
+## Latest update
+
+Version `2026.12.05.1alpha2`
+- Added input validation
+- Added multi-line text input mode
 
 ## Author
 

@@ -3,7 +3,6 @@
 #include <string>
 #include <fstream>
 #include <filesystem>
-#include <vector>
 #include <limits>
 
 void printLine();
@@ -31,7 +30,7 @@ int main()
 			{
 				std::cin.clear();
 				std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-				std::cout << "Error: unkmown operation\n";
+				std::cout << "Error: unknown operation\n";
 				continue;
 			}
 		}
@@ -39,7 +38,7 @@ int main()
 		{
 			std::cin.clear();
 			std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-			std::cout << "Error: unkmown operation\n";
+			std::cout << "Error: unknown operation\n";
 			continue;
 		}
 		switch (command)
@@ -103,7 +102,7 @@ void createFile()
 
 void addToFile()
 {
-	std::string fileName, text;
+	std::string fileName;
 	std::cout << "Enter the name (file.mayo): ";
 	std::cin >> fileName;
 	if (!std::filesystem::exists(fileName))
@@ -117,10 +116,15 @@ void addToFile()
 		std::cout << "Cannot open the file\n";
 		return;
 	}
-	std::cout << "Enter your text:\n";
+	std::cout << "Enter your text (enter \":end.\" to end input):\n";
 	std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-	std::getline(std::cin, text);
-	file << text << '\n';
+	std::string line;
+	while (std::getline(std::cin, line))
+	{
+		if (line == ":end.")
+			break;
+		file << line << '\n';
+	}
 	file.close();
 	std::cout << '\n';
 }
